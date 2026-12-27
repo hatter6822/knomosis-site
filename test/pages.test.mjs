@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { LANGS, readGraph } from "../assets/js/graph.js";
+import { stamp } from "../scripts/stamp.mjs";
 import { PAGES, countFacts, fillFacts } from "../scripts/sync.mjs";
 
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
@@ -74,7 +75,7 @@ test("every file, anchor and page that the site names is there", () => {
     }
     assert.equal(new Set(ids[page]).size, ids[page].length, `${page} repeats an id`);
   }
-  for (const [, file] of read("assets/css/style.css").matchAll(/url\("\.\.\/([^"]+)"\)/g)) assert.ok(there(`assets/${file}`), file);
+  for (const [, file] of read("assets/css/style.css").matchAll(/url\("\.\.\/([^"?]+)/g)) assert.ok(there(`assets/${file}`), file);
   for (const [, loc] of read("sitemap.xml").matchAll(/<loc>https:\/\/knomosis\.org\/(.*?)<\/loc>/g)) assert.ok(there(loc || "index.html"), loc);
 });
 
@@ -84,5 +85,11 @@ test("every page has the same policy, and nothing in it that the policy blocks",
   assert.doesNotMatch(policies[0], /unsafe|\*/);
   for (const [page, html] of Object.entries(pages)) {
     assert.doesNotMatch(html, /\s(style|on\w+)="|<style|<script(?![^>]*\ssrc=)/, page);
+  }
+});
+
+test("every stylesheet, script and font has the address of its current content", () => {
+  for (const [file, text] of stamp((f) => readFileSync(new URL("../" + f, import.meta.url)))) {
+    assert.ok(text === read(file), `${file} names an old version: run npm run stamp`);
   }
 });

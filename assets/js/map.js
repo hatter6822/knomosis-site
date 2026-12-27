@@ -2,7 +2,7 @@
    the left, what uses it on the right. Every step is a link with its own URL. */
 import {
   LANGS, declNeighbours, groupDecls, moduleNeighbours, readGraph, resolveView, search, sourceUrl, viewQuery
-} from "./graph.js";
+} from "./graph.js?v=953da3c3";
 
 const LIMIT = 12; // neighbours shown on a side before "show all"
 const $ = (id) => document.getElementById(id);
@@ -34,8 +34,9 @@ function breakable(name) {
   return name.split(/(?<=[._:])(?=[^._:])|(?<=[a-z0-9])(?=[A-Z])/).flatMap((part, i) => (i ? [el("wbr"), part] : [part]));
 }
 
+/* "no-cache" asks the server whether a kept copy is still the current one. */
 function getJson(url) {
-  return fetch(url).then((r) => {
+  return fetch(url, { cache: "no-cache" }).then((r) => {
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
     return r.json();
   });
