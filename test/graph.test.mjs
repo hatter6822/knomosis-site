@@ -61,6 +61,8 @@ test("every declaration has a link of its own, two of one name included", () => 
 test("links from the old site still work, and a bad one goes to the start", () => {
   const view = (query) => resolveView(graph, new URLSearchParams(query));
   assert.equal(view("module=runtime::knomosis-l1::src::watcher").module, watcher);
+  assert.equal(view("decl=runtime::knomosis-l1::src::watcher.watch").decl.name, "watch");
+  assert.equal(view("decl=Gone.watch").decl.name, "watch");
   assert.equal(view("module=no-such&decl=watch").decl.name, "watch");
   assert.deepEqual(view("module=no-such&decl=none"), { module: kernel, decl: null });
 });

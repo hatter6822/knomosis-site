@@ -118,14 +118,23 @@ export function search(graph, query, limit = 12) {
 }
 
 /* What a link's parameters point at. Unknown names fall back to the module, and
-   that to the start of the map. Rust links from before 2027 still work. */
+   that to the start of the map. Links from before 2027 still work: they wrote
+   Rust modules in full, and could name a declaration as `Module.declaration`. */
 export function resolveView(graph, params) {
-  const name = (params.get("module") || "").replace(/^runtime::/, "").replace("::src::", "::");
+  const current = (name) => name.replace(/^runtime::/, "").replace("::src::", "::");
+  const name = current(params.get("module") || "");
   const wanted = params.get("decl") || "";
   let module = graph.modules.find((m) => m.name === name);
   let decl = null;
   if (wanted) {
-    const matches = graph.decls.filter((d) => d.name === wanted && (!module || d.module === module.id));
+    const full = current(wanted);
+    const bare = wanted.split(".").pop();
+    const inModule = (d) => !module || d.module === module.id;
+    const matches = [
+      (d) => d.name === wanted && inModule(d),
+      (d) => full === `${graph.modules[d.module].name}.${d.name}`,
+      (d) => d.name === bare && inModule(d)
+    ].map((test) => graph.decls.filter(test)).find((found) => found.length) || [];
     decl = matches.find((d) => d.nth === Number(params.get("n"))) || matches[0] || null;
     if (decl) module = graph.modules[decl.module];
   }

@@ -101,6 +101,7 @@ function drawFocus() {
   }
   const list = el("div", { class: "decls" });
   const filter = el("input", { type: "search", id: "map-filter", placeholder: "Filter declarations", "aria-label": "Filter the declarations of this module", autocomplete: "off", spellcheck: "false" });
+  filter.value = view.query; // it outlives a redraw
   filter.addEventListener("input", () => { view.query = filter.value; drawDecls(list); drawEdges(); });
   ui.focus.replaceChildren(
     el("h2", {}, ...breakable(module.name)),
