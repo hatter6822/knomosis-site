@@ -1,11 +1,12 @@
 {
   "name": "knomosis-site",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "description": "The Knomosis website: static pages and a map of the project's code.",
   "scripts": {
     "sync": "node scripts/sync.mjs",
+    "stamp": "node scripts/stamp.mjs",
     "test": "node --test",
     "serve": "python3 -m http.server 8080"
   },

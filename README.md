@@ -48,8 +48,13 @@ Every view has an address, for example
 
 ```bash
 npm run serve   # http://localhost:8080
+npm run stamp   # after a change to a stylesheet, a script or a font
 npm test        # Node's own test runner; nothing to install
 ```
+
+Browsers keep files for a while. `npm run stamp` puts a hash of each stylesheet,
+script and font into every link to it, so that a changed file has a new address
+and nobody gets a new page with old files.
 
 The tests check that every link into the map finds its target, that every
 number is the counted one, that every file a page names exists, and that every
