@@ -2,317 +2,278 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>Knomosis — A Formally Verified Layer 2</title>
-  <meta name="description" content="Knomosis is a law-governed optimistic rollup: one Lean specification, proven with 1,768 theorems, mirrored by a Solidity settlement layer and a Rust runtime that are cross-checked to behave identically.">
-  <meta name="theme-color" content="#262d29" id="theme-color-meta">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knomosis – an Ethereum rollup with proved disputes</title>
+  <meta name="description" content="Knomosis is an optimistic Ethereum layer 2 whose ledger and dispute path are specified and proved in Lean 4 and mirrored in Solidity and Rust. Research-stage; nothing is deployed yet.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f2a20">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Knomosis — A Formally Verified Layer 2">
-  <meta property="og:description" content="A law-governed optimistic rollup defined in Lean 4, mirrored in Solidity and Rust, and continuously cross-checked for byte-identical behavior.">
-  <meta property="og:url" content="https://knomosis.org/">
   <meta property="og:site_name" content="Knomosis">
-  <meta property="og:image" content="https://knomosis.org/assets/images/dark_logo.png">
-  <meta property="og:image:alt" content="Knomosis logo">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Knomosis — A Formally Verified Layer 2">
-  <meta name="twitter:description" content="One Lean specification, 1,768 machine-checked theorems, and three cross-checked stacks.">
-  <meta name="twitter:image" content="https://knomosis.org/assets/images/dark_logo.png">
+  <meta property="og:title" content="An Ethereum rollup with proved disputes">
+  <meta property="og:description" content="An optimistic layer 2 whose ledger and dispute path are specified and proved in Lean 4.">
+  <meta property="og:url" content="https://knomosis.org/">
+  <meta property="og:image" content="https://knomosis.org/assets/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Knomosis feather beside the words: An Ethereum rollup with proved disputes">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://knomosis.org/">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/touch-icon.png">
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme-init.js"></script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Knomosis",
-      "description": "Formally verified law-governed optimistic rollup with a Lean specification mirrored in Rust and Solidity.",
-      "url": "https://knomosis.org/",
-      "sameAs": ["https://github.com/hatter6822/Knomosis"]
-    }
-  </script>
-
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/site.js" type="module"></script>
 </head>
 <body>
-  <div class="site-backdrop" aria-hidden="true"></div>
-
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <nav class="nav scrolled" id="nav" data-force-scrolled="true" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="Knomosis home">Knomosis</a>
-      <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#novel">Features</a></li>
-        <li><a href="#architecture">Architecture</a></li>
-        <li><a href="#disputes">Disputes</a></li>
-        <li><a href="#maps">Code Maps</a></li>
-        <li><a href="map.html">Map Viewer</a></li>
-        <li><a href="https://github.com/hatter6822/Knomosis" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub</a></li>
-      </ul>
-      <div class="nav-controls">
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span><span></span>
-        </button>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-      </div>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">Knomosis</a>
+      <nav id="menu" aria-label="Main">
+        <a href="#proof">Proof</a>
+        <a href="#finality">Finality</a>
+        <a href="#guarantees">Guarantees</a>
+        <a href="#code">Code</a>
+        <a href="#trust">Trust</a>
+        <a href="#status">Status</a>
+        <a href="map.html">Code map</a>
+        <a href="https://github.com/swva-technologies/Knomosis">GitHub</a>
+      </nav>
+      <button id="theme-toggle" class="icon" type="button" aria-label="Change the theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="fill" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+      <button id="menu-toggle" class="icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-  </nav>
+  </header>
 
-  <main id="main-content">
-    <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="hero-label">Formally Verified · Law-Governed · Optimistic Rollup</p>
-        <div class="hero-logo" role="img" aria-label="Knomosis logo">
-          <img class="logo-img logo-img-dark" src="assets/images/dark_logo.png" width="512" height="512" alt="" decoding="async" fetchpriority="high">
-          <img class="logo-img logo-img-light" src="assets/images/light_logo.png" width="512" height="512" alt="" decoding="async" fetchpriority="high">
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>An Ethereum rollup with proved disputes</h1>
+          <p class="lead">Knomosis is an optimistic layer 2 that runs a ledger of its own instead of the EVM. The ledger’s rules are written and proved in Lean&nbsp;4: an action either meets them or changes nothing.</p>
+          <p class="lead">When somebody claims a false state root, one transaction on Ethereum shows that it is false. Theorems say that every false root can be refuted this way, and that no true root can.</p>
+          <p class="actions">
+            <a class="btn primary" href="https://github.com/swva-technologies/Knomosis">Read the code on GitHub</a>
+            <a class="btn" href="map.html">Explore the code map</a>
+          </p>
+          <p class="notice"><strong>Research-stage software.</strong> Nothing is deployed yet; a Sepolia testnet comes next. This page describes version <data data-fact="version" value="0.14.65">0.14.65</data>.</p>
         </div>
-        <h1 id="hero-title">Knomosis</h1>
-        <p class="hero-subtitle">A Layer 2 whose rules are written as machine-checked law. A single Lean&nbsp;4 specification — proven with 1,768 theorems — is mirrored by an on-chain Solidity settlement layer and an off-chain Rust runtime, and the three stacks are continuously cross-checked to behave byte-for-byte identically.</p>
-        <p class="hero-tagline">One specification. Three stacks. <code>Proven</code> to agree.</p>
-        <div class="hero-stats" role="list" aria-label="Project at a glance">
-          <div class="stat" role="listitem">
-            <span class="stat-value">1,768</span>
-            <span class="stat-label">Theorems proven</span>
-          </div>
-          <div class="stat" role="listitem">
-            <span class="stat-value">25</span>
-            <span class="stat-label">Protocol laws</span>
-          </div>
-          <div class="stat" role="listitem">
-            <span class="stat-value">3</span>
-            <span class="stat-label">Cross-checked stacks</span>
-          </div>
-          <div class="stat" role="listitem">
-            <span class="stat-value">647</span>
-            <span class="stat-label">Code modules</span>
-          </div>
+        <img class="feather" src="assets/images/feather.webp" srcset="assets/images/feather-small.webp 280w, assets/images/feather.webp 560w" sizes="(max-width: 48rem) 100px, 300px" width="560" height="1098" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="wrap">
+        <h2>From a 32-byte root to a verdict</h2>
+        <p class="intro">Ethereum stores one hash for the whole ledger. The project’s contribution is an unbroken chain of theorems from that hash to the outcome of a dispute.</p>
+        <div class="chain">
+          <figure>
+            <svg viewBox="0 0 560 400" role="img" aria-labelledby="tree-title">
+              <title id="tree-title">A state tree. The root is at the top. Two cells at the bottom are opened, and the hashes beside their paths make up the proof.</title>
+              <path class="edge" d="M280 66 410 146M150 146 80 226M410 146 480 226M80 226 45 306M80 226 115 306M220 226 185 306M340 226 305 306M480 226 445 306M480 226 515 306"/>
+              <path class="edge lit" d="M280 66 150 146 220 226 255 306M280 66 410 146 340 226 375 306"/>
+              <g class="leaf"><circle cx="45" cy="306" r="9"/><circle cx="115" cy="306" r="9"/><circle cx="445" cy="306" r="9"/><circle cx="515" cy="306" r="9"/></g>
+              <g class="sibling"><circle cx="80" cy="226" r="11"/><circle cx="480" cy="226" r="11"/><circle cx="185" cy="306" r="11"/><circle cx="305" cy="306" r="11"/></g>
+              <g class="lit"><circle cx="150" cy="146" r="8"/><circle cx="410" cy="146" r="8"/><circle cx="220" cy="226" r="8"/><circle cx="340" cy="226" r="8"/></g>
+              <g class="cell"><rect x="236" y="292" width="38" height="28" rx="4"/><rect x="356" y="292" width="38" height="28" rx="4"/></g>
+              <rect class="root" x="190" y="14" width="180" height="52" rx="6"/>
+              <text class="root-text" x="280" y="47">State root</text>
+              <text x="255" y="352">Balance</text><text x="375" y="352">Nonce</text>
+              <text class="quiet" x="86" y="195">hash</text><text class="quiet" x="474" y="195">hash</text>
+              <text class="quiet" x="280" y="388">An opening: two cells and the hashes beside them</text>
+            </svg>
+          </figure>
+          <ol>
+            <li><h3>The root fixes the state</h3><p>Two states behind one root agree on every cell. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.StateCellsInjective&amp;decl=commitExtendedStateWith_determines_cells">commitExtendedStateWith_determines_cells</a></p></li>
+            <li><h3>An opening shows the real cells</h3><p>A proof that hashes up to the root holds the values that the ledger holds. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.SmtProof&amp;decl=SmtMultiProof.opens_of_root">SmtMultiProof.opens_of_root</a></p></li>
+            <li><h3>The verifier admits what the ledger admits</h3><p>From those cells alone, it decides whether the action was allowed. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.VerifierAdmission&amp;decl=verifierAdmissible_iff">verifierAdmissible_iff</a></p></li>
+            <li><h3>It computes the true next root</h3><p>Whoever built the proof, an accepted one leads to the root that the ledger reaches. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Terminate&amp;decl=verifierPostRootMulti_sound">verifierPostRootMulti_sound</a></p></li>
+            <li><h3>So a refutation is right, and always possible</h3><p>It succeeds only against a false root, and every false root has one. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Refutation&amp;decl=refute_sound">refute_sound</a> <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Refutation&amp;decl=refute_complete">refute_complete</a></p></li>
+          </ol>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="map.html">Explore the Code Maps</a>
-          <a class="btn btn-secondary" href="https://github.com/hatter6822/Knomosis" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <p class="fine">The theorems assume that keccak-256 has no collision among the strings each one hashes. None assumes that the verifier is right: that is what they prove.</p>
+      </div>
+    </section>
+
+    <section id="finality" class="band">
+      <div class="wrap">
+        <h2>How an action becomes final</h2>
+        <p class="intro">No role is reserved for anyone. Ordering actions and claiming roots each take a bond in ETH; refuting a claim takes neither a bond nor permission.</p>
+        <ol class="timeline">
+          <li><span class="when">About 1 second</span><h3>Run</h3><p>The sequencer whose turn it is runs your signed action and promises its place. Breaking the promise burns its 4&nbsp;ETH bond.</p></li>
+          <li><span class="when">13 to 25 minutes</span><h3>Post</h3><p>Each turn lasts six minutes and is drawn by lot. Its actions go to Ethereum in blobs, and once Ethereum has finalised the turn, their order is fixed.</p></li>
+          <li><span class="when">Every 6 hours</span><h3>Claim</h3><p>Claimants post the root after every four slots of the last period. One false root costs the whole bond.</p></li>
+          <li><span class="when">Within 7 days</span><h3>Refute</h3><p>Anyone can have Ethereum run the four slots before a false root again. There are no rounds and no opponent to wait for.</p></li>
+          <li><span class="when">After 7 days</span><h3>Settle</h3><p>A claim that stood settles, and the bridge pays withdrawals against it. You can sell yours sooner, for a fee no higher than you signed.</p></li>
+        </ol>
+        <div class="pair">
+          <div><h3>If every sequencer ignores you</h3><p>Put the action in the queue on Ethereum. It gets its place in a turn within about 19 minutes, longer only if the queue is full, and no sequencer can leave it out.</p></div>
+          <div><h3>If the chain gets stuck</h3><p>When a period still has not settled 31 days after it ended, anyone can close the chain. The bridge then pays every account what the last settled state owes it.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section section-alt" aria-labelledby="about-title">
-      <div class="container">
-        <h2 id="about-title" class="section-title">A Layer 2 governed by provable law</h2>
-        <p class="section-lead">Most rollups specify their state machine in prose and a reference client, then hope the contracts match. Knomosis turns that around: the protocol <em>is</em> a formal specification. Its entire state-transition function is a small set of named “laws” — written in Lean&nbsp;4, machine-checked, and mechanically mirrored by the code that actually runs on and off chain.</p>
-        <div class="grid grid-3">
-          <article class="card">
-            <h3>Laws, not just code</h3>
-            <p>Every change to L2 state is one of 25 named laws — <code>Transfer</code>, <code>Mint</code>, <code>Deposit</code>, <code>Withdraw</code>, <code>Dispute</code>, <code>Freeze</code>, <code>Reward</code>, a <code>ReserveSwap</code>, and more. Each law is admissible only under an explicit signature-and-authority policy, and is proven to touch exactly the state it declares — nothing else.</p>
+    <section id="guarantees">
+      <div class="wrap">
+        <h2>What is proved</h2>
+        <p class="intro">These theorems hold for every run of the ledger or of the claims on Ethereum, not only for tested ones. Each name opens its place in the code map.</p>
+        <div class="groups">
+          <div>
+            <h3>Your account</h3>
+            <dl>
+              <div><dt>An action that is not allowed changes nothing.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ExtTransition&amp;decl=ext_impl_noop_if_not_pre">ext_impl_noop_if_not_pre</a></dd></div>
+              <div><dt>No signed action runs twice.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ReplayProtection&amp;decl=nonce_never_reused">nonce_never_reused</a></dd></div>
+              <div><dt>Only the owner changes an account’s key.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.KeyOwner&amp;decl=key_changes_only_by_owner">key_changes_only_by_owner</a></dd></div>
+              <div><dt>Nobody pays more than they signed for.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SignedLimits&amp;decl=charge_le_signed_max">charge_le_signed_max</a></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>The bridge</h3>
+            <dl>
+              <div><dt>No asset has more withdrawn than was deposited.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Bridge.RuntimeAccounting&amp;decl=chain_solvent">chain_solvent</a></dd></div>
+              <div><dt>No deposit is credited twice.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ReplayProtection&amp;decl=deposit_never_reapplied">deposit_never_reapplied</a></dd></div>
+              <div><dt>Each withdrawal is paid once at most, to its owner or its buyer.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.WithdrawalSale&amp;decl=withdrawal_paid_once">withdrawal_paid_once</a></dd></div>
+              <div><dt>If the chain closes, the bridge holds enough for everyone.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ExitCover&amp;decl=exit_covered">exit_covered</a></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Disputes and ordering</h3>
+            <dl>
+              <div><dt>Every settled root is true, if one honest party watches.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs&amp;decl=settled_root_true">settled_root_true</a></dd></div>
+              <div><dt>An honest claimant cannot lose its bond.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs&amp;decl=honest_bond_safe">honest_bond_safe</a></dd></div>
+              <div><dt>A queued action gets its place, whoever has the turn.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ActionList&amp;decl=queued_runs">queued_runs</a></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Swaps and rooms</h3>
+            <dl>
+              <div><dt>Every order of a swap round gets the same price.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SwapReachable&amp;decl=round_price_uniform">round_price_uniform</a></dd></div>
+              <div><dt>No settled order gets less than its minimum.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SwapReachable&amp;decl=order_gets_its_minimum">order_gets_its_minimum</a></dd></div>
+              <div><dt>A room’s treasury pays out only what its members passed.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.GovernanceReachable&amp;decl=treasury_outflow_requires_enactment">treasury_outflow_requires_enactment</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="fine">Several of these need conditions on the policy a deployment starts with, and the standard policy is proved to meet them. The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/planning/statements/headlines.md">exact statements</a> list every hypothesis.</p>
+      </div>
+    </section>
+
+    <section id="ledger" class="band">
+      <div class="wrap">
+        <h2>What the ledger does</h2>
+        <div class="four">
+          <div><h3>Payments</h3><p>Transfers, deposits and withdrawals in ETH, the BOLD stablecoin and the ERC-20 tokens a deployment names. Wallets sign readable EIP-712 forms.</p></div>
+          <div><h3>Account limits</h3><p>An account can publish rules for its own key: a cap per action, a list of allowed recipients, or kinds of action it refuses.</p></div>
+          <div><h3>Swap rounds</h3><p>ETH and BOLD trade in 12-minute rounds with one price for all, so the sequence of orders inside a round does not matter.</p></div>
+          <div><h3>Governed rooms</h3><p>Groups vote on their rules, their officers and payouts from a shared treasury. The treasury has no key that anyone could hold.</p></div>
+        </div>
+        <p class="fine">The design carries about 9 actions per second. The limit is the data posted to Ethereum; the kernel itself ran 1,500 to 2,200 per second <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/throughput.md">when measured</a>.</p>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <h2>One specification, three languages</h2>
+        <dl class="figures">
+          <div><dt>theorems in Lean, no custom axioms</dt><dd><data data-fact="theorems" value="2790">2,790</data></dd></div>
+          <div><dt>lines in the trusted kernel’s two files</dt><dd><data data-fact="kernelLines" value="691">691</data></dd></div>
+          <div><dt>contracts on Ethereum, none with an owner</dt><dd><data data-fact="contracts" value="9">9</data></dd></div>
+          <div><dt>Rust crates around the ledger</dt><dd><data data-fact="crates" value="15">15</data></dd></div>
+        </dl>
+        <div class="stacks">
+          <article>
+            <h3><a href="map.html?codebase=lean">Lean 4</a></h3>
+            <p class="role">Specifies, proves and runs</p>
+            <p>The ledger that runs is the program that the theorems are about, compiled from the same source. Laws can be written in Lex, a small language embedded in Lean.</p>
+            <ul>
+              <li><a href="map.html?codebase=lean&amp;module=LegalKernel.Kernel">The trusted kernel</a></li>
+              <li><a href="map.html?codebase=lean&amp;module=LegalKernel.Authority.Action">The ledger’s actions</a></li>
+              <li><a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs">Proofs about settlement</a></li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>One spec, three stacks</h3>
-            <p>The Lean <strong>LegalKernel</strong> is the single source of truth. Solidity contracts settle it on L1, a Rust runtime executes it off-chain, and shared “golden” vectors generated from the spec keep all three implementations producing identical bytes.</p>
+          <article>
+            <h3><a href="map.html?codebase=solidity">Solidity</a></h3>
+            <p class="role">Holds the money and decides disputes</p>
+            <p>Immutable contracts take deposits, record each turn’s actions, keep the claims and run disputed steps again. No address has special powers over them.</p>
+            <ul>
+              <li><a href="map.html?codebase=solidity&amp;module=KnomosisBridge">The bridge</a></li>
+              <li><a href="map.html?codebase=solidity&amp;module=KnomosisInbox">The inbox</a></li>
+              <li><a href="map.html?codebase=solidity&amp;module=KnomosisRefuter">The refuter</a></li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Optimistic, with provable disputes</h3>
-            <p>Sequencers commit batched state roots under an ETH bond. Anyone can challenge a bad root within the dispute window, and an interactive bisection game narrows the disagreement down to a single VM step that is re-executed on-chain. Both the convergence and the termination of that game are proved.</p>
+          <article>
+            <h3><a href="map.html?codebase=rust">Rust</a></h3>
+            <p class="role">Connects the ledger to the world</p>
+            <p>A network host, a follower of Ethereum that can also sequence, relay, claim and refute, an indexer, and an HTTP gateway for apps.</p>
+            <ul>
+              <li><a href="map.html?codebase=rust&amp;module=knomosis-host::kernel">The host</a></li>
+              <li><a href="map.html?codebase=rust&amp;module=knomosis-l1::watcher">The watcher</a></li>
+              <li><a href="map.html?codebase=rust&amp;module=knomosis-gateway::http::handler">The gateway</a></li>
+            </ul>
           </article>
+        </div>
+        <div class="note">
+          <h3>How the mirrors are held to the specification</h3>
+          <p>The two contracts that decide a disputed step are proved equal to the Lean specification from their compiled bytes, so neither the Solidity source nor its compiler is trusted there. <data data-fact="byteTheorems" value="1145">1,145</data> of the theorems serve that proof, <a class="thm" href="map.html?codebase=lean&amp;module=verification.Knomosis.Contract&amp;decl=contract_correct">contract_correct</a>.</p>
+          <p>The other contracts and the Rust programs are written by hand and checked against cases that Lean generates.</p>
         </div>
       </div>
     </section>
 
-    <section id="novel" class="section" aria-labelledby="novel-title">
-      <div class="container">
-        <h2 id="novel-title" class="section-title">What makes Knomosis novel</h2>
-        <p class="section-lead">The interesting parts are not any single component but how proof, runtime, and contracts are forced to stay in lockstep. Eight ideas carry most of the weight.</p>
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>Law-as-code, via the <code>Lex</code> DSL</h3>
-            <p>Protocol rules are authored in <strong>Lex</strong>, a Lean-embedded DSL with its own grammar, linter, and formatter. Its code generator renders the action types, codecs, and event extractors into fenced regions of the Lean sources, and CI re-runs it in <code>--check</code> mode — the build fails if a generated region or the canonical law manifest ever drifts from the spec.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 13.5 15 9.5"/></svg></div>
-            <h3>1,768 machine-checked theorems</h3>
-            <p>The spec proves properties, not just types: determinism of the transition function, injectivity of every encoder (so state commitments can’t collide), invariant preservation, and resource conservation. Names like <code>applyVerdict_deterministic</code>, <code>apply_admissible_preserves_bridge</code>, and <code>burn_conserves_other_resource</code> are theorems, not tests. The trusted core is two files, and kernel theorems rest on no custom axioms — only Lean’s three built-ins.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
-            <h3>Fault proofs proven to converge</h3>
-            <p>The dispute bisection game is proved to <em>converge</em> and to <em>terminate</em> within a bounded number of rounds (<code>bisection_converges_after_enough_rounds</code>, <code>bisection_terminates_in_at_most_max_depth_rounds</code>). An honest challenger is guaranteed to win in bounded time — a liveness property, not just safety.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><line x1="9" y1="2" x2="9" y2="6"/><line x1="15" y1="2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/><line x1="2" y1="9" x2="6" y2="9"/><line x1="2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="22" y2="9"/><line x1="18" y1="15" x2="22" y2="15"/></svg></div>
-            <h3>A single-step VM, coherent with the spec</h3>
-            <p>Disputes resolve down to one <strong>StepVM</strong> instruction re-executed on L1 by <code>KnomosisStepVMRoot</code>. State lives in a Sparse Merkle Tree of cells with typed cell proofs, and Lean proves the on-chain step commitment matches the kernel (<code>StepVMCoherence</code>, <code>SolidityStepVMCommit</code>) — so the contract can’t disagree with the proof.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-            <h3>Three-way cross-stack conformance</h3>
-            <p>Keccak-256, secp256k1 ECDSA, CBOR, the SMT, the StepVM, and the entire dispute game exist in Lean, Rust, and Solidity at once. Dedicated <code>knomosis-hash-keccak256</code> and <code>knomosis-verify-secp256k1</code> crates, a <code>knomosis-cross-stack</code> fixture loader, and 22 Solidity <code>CrossCheck</code> suites replay shared golden vectors and assert byte-for-byte agreement.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></div>
-            <h3>Canonical, provably injective encoding</h3>
-            <p>State and wire formats use canonical CBOR (“CBE”). Lean carries roundtrip and injectivity proofs (<code>cborHeadRoundtrip</code>, <code>cborHeadEncode_injective</code>) and an on-chain decoder (<code>CBEDecode.sol</code>) reads the same bytes — so every participant derives exactly the same Merkle roots.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-            <h3>A unified gas pool: ETH and BOLD</h3>
-            <p>Gas can be funded in ETH or in Liquity&nbsp;V2’s BOLD stablecoin, flowing through one unified pool; an embedded constant-product AMM prices the <code>ReserveSwap</code> law. The BOLD leg is defensively hardened — a per-currency circuit breaker with a permissionless depeg auto-trigger, a TVL cap, and a one-way AMM kill switch behind a 3-of-N multisig — and none of those controls can move funds or halt withdrawals.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M18 6V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v1"/><path d="M22 11h-5a2 2 0 0 0 0 4h5"/></svg></div>
-            <h3>Wallet-ready, end to end</h3>
-            <p>Actions are signed as EIP-712 typed data, and <code>SignInput.sol</code> recomputes the exact L2 signing digest on L1 — a wallet signature means the same thing in every stack. The <code>knomosis-gateway</code> crate serves a browser-facing HTTP/JSON + SSE API with native HTTPS/mTLS and an add-network <code>/rpc</code> shim, so wallets join chain <code>8357</code> (test: <code>83572</code>) and sign L2 actions directly.</p>
-          </article>
+    <section id="trust" class="band">
+      <div class="wrap">
+        <h2>What you still have to trust</h2>
+        <div class="groups">
+          <div>
+            <h3>By design</h3>
+            <ul class="plain">
+              <li><strong>One honest watcher.</strong> Somebody has to refute a false claim within seven days.</li>
+              <li><strong>Ethereum.</strong> It has to finalise blocks and include transactions that pay enough.</li>
+              <li><strong>One archive of the data.</strong> Ethereum drops blobs after about 18 days, and a new node needs the older ones. Their hashes on Ethereum show whether a copy is right.</li>
+              <li><strong>Cryptography.</strong> ECDSA on secp256k1, keccak-256, and the KZG commitments of Ethereum’s blobs.</li>
+              <li><strong>A room’s registrar.</strong> It alone says who the members are.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>As the code stands</h3>
+            <ul class="plain">
+              <li><strong>The contracts not proved yet.</strong> They are tested only, and since they have no owner, nobody could repair a bug in them.</li>
+              <li><strong>The Rust programs.</strong> They are tested, not verified, and will stay so.</li>
+              <li><strong>The Lean compiler</strong> and the small adaptors that link the hash and signature libraries.</li>
+            </ul>
+          </div>
         </div>
+        <p class="fine">The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/TRUST_MODEL.md">trust model</a> keeps the full list and names the work that removes each item that can go.</p>
       </div>
     </section>
 
-    <section id="architecture" class="section section-alt" aria-labelledby="architecture-title">
-      <div class="container">
-        <h2 id="architecture-title" class="section-title">One specification, three stacks</h2>
-        <p class="section-lead">The same protocol is expressed three times, on purpose. Lean proves it, Rust runs it, Solidity settles it — and codegen plus golden vectors keep the lower layers honest. Every block below opens that component in the codebase map.</p>
-
-        <div class="arch-diagram">
-          <div class="arch-layer arch-model">
-            <div class="arch-layer-label">Specification &amp; Proof · Lean&nbsp;4 <span class="arch-layer-stat">346 modules · 6,064 declarations · 1,768 theorems</span></div>
-            <div class="arch-blocks">
-              <a class="arch-block" href="map.html?codebase=lean&amp;module=LegalKernel">LegalKernel<span class="arch-hint">the state machine</span></a>
-              <a class="arch-block" href="map.html?codebase=lean&amp;module=LegalKernel.Laws.Transfer">Laws<span class="arch-hint">25 transition rules</span></a>
-              <a class="arch-block" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Game">FaultProof<span class="arch-hint">the dispute game</span></a>
-              <a class="arch-block" href="map.html?codebase=lean&amp;module=LegalKernel.Authority.Action">Authority &amp; Policy<span class="arch-hint">who may act</span></a>
-              <a class="arch-block" href="map.html?codebase=lean&amp;module=LegalKernel.Encoding.Action">Encoding<span class="arch-hint">CBOR · SMT roots</span></a>
-              <a class="arch-block" href="map.html?codebase=lean&amp;module=Lex.DSL.Law">Lex DSL<span class="arch-hint">law-as-code + codegen</span></a>
-            </div>
-          </div>
-
-          <div class="arch-layer arch-rust">
-            <div class="arch-layer-label">Off-chain Runtime · Rust <span class="arch-layer-stat">14 crates · 194 modules · 6,277 declarations</span></div>
-            <div class="arch-blocks">
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-host::src::kernel">knomosis-host<span class="arch-hint">sequencer · admission · verdict</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-l1-ingest::src::watcher">knomosis-l1-ingest<span class="arch-hint">L1 events · reorgs</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-faultproof-observer::src::observer">faultproof-observer<span class="arch-hint">autonomous challenger</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-indexer::src::indexer">knomosis-indexer<span class="arch-hint">balances · cursors</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-event-subscribe::src::subscription">event-subscribe<span class="arch-hint">streaming API</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-gateway::src::http::server">knomosis-gateway<span class="arch-hint">browser API · wallet /rpc</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-storage::src::storage">knomosis-storage<span class="arch-hint">SQLite persistence</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-hash-keccak256::src::hash">hash-keccak256<span class="arch-hint">cross-checked primitive</span></a>
-              <a class="arch-block" href="map.html?codebase=rust&amp;module=runtime::knomosis-verify-secp256k1::src::verify">verify-secp256k1<span class="arch-hint">cross-checked primitive</span></a>
-            </div>
-          </div>
-
-          <div class="arch-layer arch-security">
-            <div class="arch-layer-label">On-chain Settlement · Solidity <span class="arch-layer-stat">107 modules · 2,182 declarations · 11 immutable contracts</span></div>
-            <div class="arch-blocks">
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisBridge">KnomosisBridge<span class="arch-hint">deposits · withdrawals · gas pool</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisStateRootSubmission">StateRootSubmission<span class="arch-hint">batched roots · bonds</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisSequencerStake">SequencerStake<span class="arch-hint">stake · slashing</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisFaultProofGame">FaultProofGame<span class="arch-hint">bisection</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisStepVMRoot">StepVMRoot<span class="arch-hint">single-step re-execution</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisDisputeVerifierV2">DisputeVerifierV2<span class="arch-hint">verdict + rollback</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisIdentityRegistry">IdentityRegistry<span class="arch-hint">keys · authority</span></a>
-              <a class="arch-block" href="map.html?codebase=solidity&amp;module=KnomosisMigration">Migration<span class="arch-hint">attested handoff</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="callout">
-          <h3>How the layers stay in sync</h3>
-          <p>A law is written once in <code>Lex</code>. Lean elaborates it and proves its properties, and the <code>Lex</code> code generator renders the matching action types, codecs, and event extractors into fenced regions of the Lean sources — re-checked in CI so nothing drifts. From the proven model the build exports golden fixtures — step traces, bisection games, deposit and withdrawal roots — that the Rust and Solidity mirrors replay verbatim, and scheduled CI lanes link the production keccak-256 and secp256k1 adaptors to prove Lean↔EVM byte-equivalence.</p>
-          <p>The result is a closed loop: if any stack computes a different byte than the specification, a cross-check fails. The contracts can’t silently diverge from the proofs, and the runtime can’t silently diverge from the contracts.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="disputes" class="section" aria-labelledby="disputes-title">
-      <div class="container">
-        <h2 id="disputes-title" class="section-title">How a dispute settles</h2>
-        <p class="section-lead">Knomosis is optimistic: state roots are accepted unless challenged. What is unusual is that every step of the challenge has a corresponding theorem in the Lean model.</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h3>The sequencer commits</h3>
-              <p>A sequencer posts the state root for a whole batch of L2 log entries through <code>KnomosisStateRootSubmission</code>, staking an ETH bond with each submission — batching is what makes the per-action L1 cost a fraction of a submission. Unless challenged inside the dispute window, the root finalises as canonical.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h3>A watcher challenges</h3>
-              <p>Any party that computes a different root can open a game in <code>KnomosisFaultProofGame</code>. The Rust <code>knomosis-faultproof-observer</code> does this autonomously, following the honest strategy that the spec models in <code>FaultProof.Strategy</code>.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h3>Bisection narrows the disagreement</h3>
-              <p>The two sides repeatedly bisect the disputed execution interval. Lean proves this process converges and terminates in at most the configured maximum depth, so it cannot stall or run forever.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">4</div>
-            <div class="step-content">
-              <h3>One step is re-executed on-chain</h3>
-              <p>The game lands on a single instruction. <code>KnomosisStepVMRoot</code> re-executes it against Merkle cell proofs of exactly the state it reads and writes. Because the Lean and on-chain StepVMs are proven coherent, this re-execution is the ground truth.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">5</div>
-            <div class="step-content">
-              <h3>Settlement, deterministically</h3>
-              <p>The game settles: the loser’s bond funds the winner’s reward (less a small treasury share), and on a challenger win the rollback is driven through <code>KnomosisDisputeVerifierV2</code> into the bridge’s fund-safety gates. Crucially, <code>applyVerdict_deterministic</code> and <code>applyVerdict_rejected_no_change</code> prove the outcome is reproducible and that a rejected challenge changes nothing else.</p>
-            </div>
-          </div>
-        </div>
-        <div class="callout">
-          <h3>Why this is safe</h3>
-          <p><strong>Determinism</strong> means every honest node computes the same step, so there is always a single correct answer to dispute toward. <strong>Injective encoding</strong> means two different states can never share a commitment, so a fraudulent root can’t hide behind a hash collision. <strong>Bounded termination</strong> means an honest challenger always wins within a fixed number of rounds. And <strong>StepVM coherence</strong> means the contract’s verdict is exactly the specification’s verdict.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="maps" class="section section-alt" aria-labelledby="maps-title">
-      <div class="container">
-        <h2 id="maps-title" class="section-title">Read the codebase as a map</h2>
-        <p class="section-lead">Three codemaps are bundled with the site, one per language scope. Open any of them in the adaptive navigator to follow dependencies and call graphs derived directly from the source.</p>
-        <div class="grid grid-3">
-          <a class="feature-card" href="map.html?codebase=lean">
-            <h3>Lean</h3>
-            <p>The specification and its proofs: the <code>LegalKernel</code>, the 25 laws, the fault-proof model, and the <code>Lex</code> DSL across the <code>**/*.lean</code> sources.</p>
-            <p class="card-note">346 modules · 6,064 declarations · 1,768 theorems</p>
-          </a>
-          <a class="feature-card" href="map.html?codebase=rust">
-            <h3>Rust</h3>
-            <p>The runtime and benchmarking crates: the host, the L1 ingest pipeline, the fault-proof observer, the indexer, the browser-facing gateway, and the cross-checked primitives across <code>**/*.rs</code>.</p>
-            <p class="card-note">194 modules · 6,277 declarations · 14 crates</p>
-          </a>
-          <a class="feature-card" href="map.html?codebase=solidity">
-            <h3>Solidity</h3>
-            <p>The on-chain settlement layer: the bridge and gas pool, sequencer staking, the fault-proof game, the StepVM, and the SMT/CBE libraries across <code>**/*.sol</code>.</p>
-            <p class="card-note">107 modules · 2,182 declarations · 11 contracts</p>
-          </a>
-        </div>
-        <div class="callout">
-          <h3>How the viewer works</h3>
-          <p>Choose a codebase from the toolbar, then search or click to select a module. The selected module sits in the center lane; the modules it depends on appear on the left and the modules that depend on it appear on the right. The interior menu lists every declaration in the module, grouped by kind. Click a declaration to switch into its own call graph, and use the breadcrumb to return.</p>
-          <p>Counts above reflect the bundled snapshot (Knomosis v0.14.1); the viewer always shows live statistics for the selected codebase.</p>
-        </div>
+    <section id="status">
+      <div class="wrap">
+        <h2>Where the project stands</h2>
+        <ol class="road">
+          <li class="done"><h3>Built</h3><p>The ledger, the contracts and the node software run end to end on a local Ethereum chain.</p></li>
+          <li class="now"><h3>Next: Sepolia</h3><p>The first public testnet. Its deployment is being prepared.</p></li>
+          <li><h3>Then: ready for value</h3><p>Proofs of the remaining dispute and fund-holding contracts, a 30-day soak test, an independent audit and a readiness review.</p></li>
+        </ol>
+        <p><strong>No deployment is to hold real money before those proofs are finished.</strong> The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/planning/remediation_plan.md">plan</a> and the <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/audits/register.yaml">register of open audit findings</a> are public.</p>
+        <h3 class="gap">Check the proofs yourself</h3>
+        <pre tabindex="0"><code>git clone https://github.com/swva-technologies/Knomosis
+cd Knomosis
+# Lean, the ledger and its proofs
+./scripts/setup.sh --build
+source ~/.elan/env
+lake test</code></pre>
+        <p>The proofs about the contracts’ bytes have <a href="https://github.com/swva-technologies/Knomosis/blob/main/verification/README.md">a script of their own</a>. The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/DEVELOPMENT.md">developer handbook</a> has the rest, and the <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/GENESIS_PLAN.md">Genesis Plan</a> is the design in full.</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer footer-compact">
-    <div class="container">
-      <p>Knomosis · <a href="map.html">Code Maps</a> · <a href="https://github.com/hatter6822/Knomosis" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  <footer>
+    <div class="wrap">
+      <p>Knomosis is free software under the <a href="https://github.com/swva-technologies/Knomosis/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+      <p>The feather contains the Ethereum symbol by the Ethereum Foundation, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
     </div>
   </footer>
-
-  <script src="assets/js/header-nav.js" defer></script>
-  <script src="assets/js/ui-controls.js" defer></script>
 </body>
 </html>
