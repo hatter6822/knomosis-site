@@ -6,13 +6,15 @@ no framework, no build step, no dependencies, and no requests to other hosts.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The front page: what Knomosis is, what is proved, what you still have to trust, where it stands |
+| `index.html` | The front page: what Knomosis is, examples to try, what is proved, what you still have to trust, where it stands |
 | `map.html` | The code map: what each module and declaration uses, and what uses it |
 | `404.html` | The page for a wrong address |
+| `assets/js/model.js` | The examples' rules: small copies of the ledger's own, without the page |
+| `assets/js/demos.js` | The examples and the tabs of the front page |
 | `assets/js/graph.js` | The map's queries, without the page |
 | `assets/js/map.js` | The map page itself |
 | `assets/js/site.js`, `theme.js` | The header on every page; the saved theme, before the first paint |
-| `assets/css/` | `style.css` for every page, `map.css` for the map |
+| `assets/css/` | `style.css` for every page, `demos.css` for the front page's examples, `map.css` for the map |
 | `data/` | Made by `scripts/sync.mjs`; do not edit |
 
 ## Bring it up to date with Knomosis
@@ -33,6 +35,8 @@ from these files of Knomosis, which its own rules keep current:
 - `README.md` and `docs/TRUST_MODEL.md`: what is claimed, and what is not
 - `docs/planning/statements/headlines.md`: what each theorem says exactly
 - `docs/planning/remediation_plan.md`: what comes next
+- `LegalKernel/Swaps/Round.lean` and `LegalKernel/Deals/Action.lean`: the rules
+  that `assets/js/model.js` copies for the swap and the deal
 
 ## How the map finds its links
 

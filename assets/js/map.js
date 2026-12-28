@@ -2,7 +2,7 @@
    the left, what uses it on the right. Every step is a link with its own URL. */
 import {
   LANGS, declNeighbours, groupDecls, moduleNeighbours, readGraph, resolveView, search, sourceUrl, viewQuery
-} from "./graph.js?v=953da3c3";
+} from "./graph.js?v=6b8c7e58";
 
 const LIMIT = 12; // neighbours shown on a side before "show all"
 const $ = (id) => document.getElementById(id);

@@ -23,8 +23,11 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="assets/images/touch-icon.png">
   <link rel="preload" href="assets/fonts/source-serif-4.woff2?v=ed6b7c6b" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=cbba1059">
+  <link rel="modulepreload" href="assets/js/model.js?v=264118c2">
+  <link rel="stylesheet" href="assets/css/style.css?v=81874f31">
+  <link rel="stylesheet" href="assets/css/demos.css?v=30f99dac">
   <script src="assets/js/theme.js?v=cbb1293a"></script>
+  <script src="assets/js/demos.js?v=767f1342" type="module"></script>
   <script src="assets/js/site.js?v=f7febca0" type="module"></script>
 </head>
 <body>
@@ -33,9 +36,10 @@
     <div class="wrap">
       <a class="brand" href="/">Knomosis</a>
       <nav id="menu" aria-label="Main">
-        <a href="#proof">Proof</a>
+        <a href="#try">Try it</a>
+        <a href="#dispute">Disputes</a>
         <a href="#finality">Finality</a>
-        <a href="#guarantees">Guarantees</a>
+        <a href="#guarantees">Proofs</a>
         <a href="#code">Code</a>
         <a href="#trust">Trust</a>
         <a href="#status">Status</a>
@@ -52,123 +56,153 @@
       <div class="wrap">
         <div>
           <h1>An Ethereum rollup with proved disputes</h1>
-          <p class="lead">Knomosis is an optimistic layer 2 that runs a ledger of its own instead of the EVM. The ledger’s rules are written and proved in Lean&nbsp;4: an action either meets them or changes nothing.</p>
-          <p class="lead">When somebody claims a false state root, one transaction on Ethereum shows that it is false. Theorems say that every false root can be refuted this way, and that no true root can.</p>
+          <p class="lead">Knomosis is a ledger for payments, swaps, deals and group votes. It runs beside Ethereum, which holds the money and has the last word.</p>
+          <p class="lead">Its rules are proved in Lean&nbsp;4: an action follows them or changes nothing, and anyone can expose a false record in one transaction.</p>
           <p class="actions">
-            <a class="btn primary" href="https://github.com/swva-technologies/Knomosis">Read the code on GitHub</a>
-            <a class="btn" href="map.html">Explore the code map</a>
+            <a class="btn primary" href="#try">Try it here</a>
+            <a class="btn" href="https://github.com/swva-technologies/Knomosis">Read the code</a>
           </p>
-          <p class="notice"><strong>Research-stage software.</strong> Nothing is deployed yet; a Sepolia testnet comes next. This page describes version <data data-fact="version" value="0.14.65">0.14.65</data>.</p>
+          <p class="notice"><strong>Research-stage software.</strong> Nothing is deployed yet; a Sepolia testnet comes next. This page describes version <data data-fact="version" value="0.14.68">0.14.68</data>.</p>
         </div>
-        <img class="feather" src="assets/images/feather.webp" srcset="assets/images/feather-small.webp 280w, assets/images/feather.webp 560w" sizes="(max-width: 48rem) 100px, 300px" width="560" height="1098" alt="" fetchpriority="high">
+        <img class="feather" src="assets/images/feather.webp" srcset="assets/images/feather-small.webp 280w, assets/images/feather.webp 560w" sizes="(max-width: 48rem) 110px, 300px" width="560" height="1098" alt="" fetchpriority="high">
       </div>
     </section>
 
-    <section id="proof">
+    <section id="try">
       <div class="wrap">
-        <h2>From a 32-byte root to a verdict</h2>
-        <p class="intro">Ethereum stores one hash for the whole ledger. The project’s contribution is an unbroken chain of theorems from that hash to the outcome of a dispute.</p>
+        <h2>What the ledger does</h2>
+        <p class="intro">Three small copies of its rules run in your browser. Try to break them.</p>
+        <noscript><p>The examples need JavaScript. The text does not.</p></noscript>
+        <div class="tabs" data-label="What the ledger does">
+          <section id="payment">
+            <h3>A payment</h3>
+            <p>Every action is checked before it counts. If one check fails, nothing changes.</p>
+            <div class="demo" data-demo="payment"></div>
+            <p class="proof">Proved: <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ExtTransition&amp;decl=ext_impl_noop_if_not_pre">ext_impl_noop_if_not_pre</a> <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ReplayProtection&amp;decl=nonce_never_reused">nonce_never_reused</a></p>
+          </section>
+          <section id="swap">
+            <h3>A swap</h3>
+            <p>On many exchanges, a trader can profit by buying just before you and selling just after. Here, all orders of 12&nbsp;minutes get one price, so that costs the trader money.</p>
+            <div class="demo" data-demo="swap"></div>
+            <p class="fine">You swap 15,000 BOLD in a pool of 1,000 ETH and 3,000,000 BOLD, with a fee of 0.3%. Everyone pays the price at the round’s end, so a round with no attacker gives slightly less than an ordinary exchange. No round moves the price more than 2%.</p>
+            <p class="proof">Proved: <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SwapReachable&amp;decl=round_price_uniform">round_price_uniform</a> <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SwapReachable&amp;decl=order_gets_its_minimum">order_gets_its_minimum</a></p>
+          </section>
+          <section id="deal">
+            <h3>A deal</h3>
+            <p>The ledger holds 3,000 BOLD for a job. If the two sides disagree, each names a split, and three jurors drawn by lot pick one of the two. A greedy offer is easy to reject.</p>
+            <div class="demo" data-demo="deal"></div>
+            <p class="fine">The side that loses pays the jurors a tenth of the gap, and may appeal once, to seven others. Offers that nearly meet need no jury.</p>
+            <p class="proof">Proved: <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Deals.Book&amp;decl=ruling_is_an_offer">ruling_is_an_offer</a> <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.DealReachable&amp;decl=close_pays_what_is_held">close_pays_what_is_held</a> <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.DealReachable&amp;decl=deal_always_closes">deal_always_closes</a></p>
+          </section>
+        </div>
+        <p class="fine">Groups can also run <strong>rooms</strong>: members vote on their rules, their officers and payouts from a shared treasury that has no key.</p>
+      </div>
+    </section>
+
+    <section id="dispute" class="band">
+      <div class="wrap">
+        <h2>When somebody lies about it</h2>
+        <p class="intro">Ethereum does not store the ledger, only a 32-byte fingerprint of it, the state root. Anyone may claim the next root against a bond. Anyone can have Ethereum check that claim, from a few cells of the ledger.</p>
         <div class="chain">
           <figure>
-            <svg viewBox="0 0 560 400" role="img" aria-labelledby="tree-title">
-              <title id="tree-title">A state tree. The root is at the top. Two cells at the bottom are opened, and the hashes beside their paths make up the proof.</title>
-              <path class="edge" d="M280 66 410 146M150 146 80 226M410 146 480 226M80 226 45 306M80 226 115 306M220 226 185 306M340 226 305 306M480 226 445 306M480 226 515 306"/>
-              <path class="edge lit" d="M280 66 150 146 220 226 255 306M280 66 410 146 340 226 375 306"/>
-              <g class="leaf"><circle cx="45" cy="306" r="9"/><circle cx="115" cy="306" r="9"/><circle cx="445" cy="306" r="9"/><circle cx="515" cy="306" r="9"/></g>
-              <g class="sibling"><circle cx="80" cy="226" r="11"/><circle cx="480" cy="226" r="11"/><circle cx="185" cy="306" r="11"/><circle cx="305" cy="306" r="11"/></g>
-              <g class="lit"><circle cx="150" cy="146" r="8"/><circle cx="410" cy="146" r="8"/><circle cx="220" cy="226" r="8"/><circle cx="340" cy="226" r="8"/></g>
-              <g class="cell"><rect x="236" y="292" width="38" height="28" rx="4"/><rect x="356" y="292" width="38" height="28" rx="4"/></g>
+            <svg viewBox="0 0 560 384" role="img" aria-labelledby="tree-title">
+              <title id="tree-title">A tree of hashes with the state root at the top. Three cells at the bottom are opened: Ada’s balance, Ada’s counter and Ben’s balance. The hashes beside their paths complete the proof.</title>
+              <path class="edge" d="M410 146 480 226M80 226 115 306M220 226 255 306M340 226 375 306M480 226 445 306M480 226 515 306"/>
+              <path class="edge lit" d="M280 66 150 146 80 226 45 306M150 146 220 226 185 306M280 66 410 146 340 226 305 306"/>
+              <g class="leaf"><circle cx="445" cy="306" r="9"/><circle cx="515" cy="306" r="9"/></g>
+              <g class="sibling"><circle cx="115" cy="306" r="11"/><circle cx="255" cy="306" r="11"/><circle cx="375" cy="306" r="11"/><circle cx="480" cy="226" r="11"/></g>
+              <g class="lit"><circle cx="150" cy="146" r="8"/><circle cx="410" cy="146" r="8"/><circle cx="80" cy="226" r="8"/><circle cx="220" cy="226" r="8"/><circle cx="340" cy="226" r="8"/></g>
+              <g class="cell"><rect x="26" y="292" width="38" height="28" rx="4"/><rect x="166" y="292" width="38" height="28" rx="4"/><rect x="286" y="292" width="38" height="28" rx="4"/></g>
               <rect class="root" x="190" y="14" width="180" height="52" rx="6"/>
               <text class="root-text" x="280" y="47">State root</text>
-              <text x="255" y="352">Balance</text><text x="375" y="352">Nonce</text>
-              <text class="quiet" x="86" y="195">hash</text><text class="quiet" x="474" y="195">hash</text>
-              <text class="quiet" x="280" y="388">An opening: two cells and the hashes beside them</text>
+              <text x="48" y="350">Ada</text><text x="185" y="350">Counter</text><text x="305" y="350">Ben</text><text class="quiet" x="445" y="350">Mallory</text>
+              <g class="values"><text data-cell x="45" y="376">10</text><text data-cell x="185" y="376">0</text><text data-cell x="305" y="376">5</text><text data-cell x="445" y="376">0</text></g>
             </svg>
+            <figcaption><span class="key cell-key"></span> cells that are sent <span class="key hash-key"></span> hashes that are sent</figcaption>
           </figure>
-          <ol>
-            <li><h3>The root fixes the state</h3><p>Two states behind one root agree on every cell. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.StateCellsInjective&amp;decl=commitExtendedStateWith_determines_cells">commitExtendedStateWith_determines_cells</a></p></li>
-            <li><h3>An opening shows the real cells</h3><p>A proof that hashes up to the root holds the values that the ledger holds. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.SmtProof&amp;decl=SmtMultiProof.opens_of_root">SmtMultiProof.opens_of_root</a></p></li>
-            <li><h3>The verifier admits what the ledger admits</h3><p>From those cells alone, it decides whether the action was allowed. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.VerifierAdmission&amp;decl=verifierAdmissible_iff">verifierAdmissible_iff</a></p></li>
-            <li><h3>It computes the true next root</h3><p>Whoever built the proof, an accepted one leads to the root that the ledger reaches. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Terminate&amp;decl=verifierPostRootMulti_sound">verifierPostRootMulti_sound</a></p></li>
-            <li><h3>So a refutation is right, and always possible</h3><p>It succeeds only against a false root, and every false root has one. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Refutation&amp;decl=refute_sound">refute_sound</a> <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Refutation&amp;decl=refute_complete">refute_complete</a></p></li>
-          </ol>
+          <div>
+            <p>The action was: <strong>Ada pays Ben 3&nbsp;ETH.</strong></p>
+            <div class="demo" data-demo="dispute">
+              <ol class="steps">
+                <li>Ethereum hashes the sent cells up to the last agreed root. A forged cell does not fit.</li>
+                <li>It checks whether the action was allowed.</li>
+                <li>It applies the action and hashes the cells again.</li>
+                <li>If its root differs from the claim, the claim is deleted and the bond burns.</li>
+              </ol>
+            </div>
+          </div>
         </div>
-        <p class="fine">The theorems assume that keccak-256 has no collision among the strings each one hashes. None assumes that the verifier is right: that is what they prove.</p>
+        <p class="fine">The hashes are real keccak-256; the real tree has 2<sup>256</sup> places, and one check covers four actions.</p>
+        <p class="proof">Proved, step by step: <a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.StateCellsInjective&amp;decl=commitExtendedStateWith_determines_cells">a root fixes every cell</a>, <a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.SmtProof&amp;decl=SmtMultiProof.opens_of_root">a proof that fits shows real cells</a>, <a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.VerifierAdmission&amp;decl=verifierAdmissible_iff">the check allows what the ledger allows</a>, <a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Terminate&amp;decl=verifierPostRootMulti_sound">its root is the true one</a>, <a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Refutation&amp;decl=refute_sound">no true claim falls</a>, <a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.Refutation&amp;decl=refute_complete">every false one can</a>.</p>
       </div>
     </section>
 
-    <section id="finality" class="band">
+    <section id="finality">
       <div class="wrap">
         <h2>How an action becomes final</h2>
-        <p class="intro">No role is reserved for anyone. Ordering actions and claiming roots each take a bond in ETH; refuting a claim takes neither a bond nor permission.</p>
-        <ol class="timeline">
-          <li><span class="when">About 1 second</span><h3>Run</h3><p>The sequencer whose turn it is runs your signed action and promises its place. Breaking the promise burns its 4&nbsp;ETH bond.</p></li>
-          <li><span class="when">13 to 25 minutes</span><h3>Post</h3><p>Each turn lasts six minutes and is drawn by lot. Its actions go to Ethereum in blobs, and once Ethereum has finalised the turn, their order is fixed.</p></li>
-          <li><span class="when">Every 6 hours</span><h3>Claim</h3><p>Claimants post the root after every four slots of the last period. One false root costs the whole bond.</p></li>
-          <li><span class="when">Within 7 days</span><h3>Refute</h3><p>Anyone can have Ethereum run the four slots before a false root again. There are no rounds and no opponent to wait for.</p></li>
-          <li><span class="when">After 7 days</span><h3>Settle</h3><p>A claim that stood settles, and the bridge pays withdrawals against it. You can sell yours sooner, for a fee no higher than you signed.</p></li>
-        </ol>
-        <div class="pair">
-          <div><h3>If every sequencer ignores you</h3><p>Put the action in the queue on Ethereum. It gets its place in a turn within about 19 minutes, longer only if the queue is full, and no sequencer can leave it out.</p></div>
-          <div><h3>If the chain gets stuck</h3><p>When a period still has not settled 31 days after it ended, anyone can close the chain. The bridge then pays every account what the last settled state owes it.</p></div>
+        <div class="tabs" data-label="How an action becomes final">
+          <section id="usual">
+            <h3>Normally</h3>
+            <ol class="timeline">
+              <li><span class="when">About 1 second</span><p>A sequencer runs your action and promises its place. Sequencers take six-minute turns, drawn by lot, and a broken promise burns a bond of 4&nbsp;ETH.</p></li>
+              <li><span class="when">13 to 25 minutes</span><p>The turn is on Ethereum and finalised there. The order of its actions is fixed.</p></li>
+              <li><span class="when">Every 6 hours</span><p>Claimants post the new state roots, each against a bond.</p></li>
+              <li><span class="when">7 days</span><p>A claim that nobody refuted settles, and the bridge pays withdrawals. You can sell yours sooner, for a fee you agreed to.</p></li>
+            </ol>
+          </section>
+          <section id="ignored">
+            <h3>If you are ignored</h3>
+            <ol class="timeline">
+              <li><span class="when">Now</span><p>Put the action in the queue on Ethereum, or ask any node to relay it there. Neither needs a sequencer.</p></li>
+              <li><span class="when">Within 19 minutes</span><p>It has its place in a turn, or a few turns later if the queue is full. No sequencer can leave it out.</p></li>
+              <li><span class="when">7 days</span><p>It settles like any other action.</p></li>
+            </ol>
+          </section>
+          <section id="lie">
+            <h3>If somebody lies</h3>
+            <ol class="timeline">
+              <li><span class="when">The claim</span><p>A claimant posts a root that is not the ledger’s. Nothing is paid on it.</p></li>
+              <li><span class="when">Any time in 7 days</span><p>Anyone sends one transaction. Ethereum finds the lie, deletes the claim and burns its bond. There are no rounds and no opponent to wait for.</p></li>
+              <li><span class="when">After 7 days</span><p>A true claim for the same period settles.</p></li>
+            </ol>
+          </section>
+          <section id="stuck">
+            <h3>If all stops</h3>
+            <ol class="timeline">
+              <li><span class="when">Day 0</span><p>A six-hour period ends, and nobody gets it settled.</p></li>
+              <li><span class="when">Day 30</span><p>A day’s notice begins. What can still settle, settles.</p></li>
+              <li><span class="when">Day 31</span><p>Anyone can close the chain. The bridge then pays every account what the last settled state owes it.</p></li>
+            </ol>
+          </section>
         </div>
       </div>
     </section>
 
-    <section id="guarantees">
+    <section id="guarantees" class="band">
       <div class="wrap">
         <h2>What is proved</h2>
-        <p class="intro">These theorems hold for every run of the ledger or of the claims on Ethereum, not only for tested ones. Each name opens its place in the code map.</p>
+        <p class="intro">These hold for every run, not only for tested ones. Each opens in the code map.</p>
         <div class="groups">
           <div>
             <h3>Your account</h3>
-            <dl>
-              <div><dt>An action that is not allowed changes nothing.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ExtTransition&amp;decl=ext_impl_noop_if_not_pre">ext_impl_noop_if_not_pre</a></dd></div>
-              <div><dt>No signed action runs twice.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ReplayProtection&amp;decl=nonce_never_reused">nonce_never_reused</a></dd></div>
-              <div><dt>Only the owner changes an account’s key.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.KeyOwner&amp;decl=key_changes_only_by_owner">key_changes_only_by_owner</a></dd></div>
-              <div><dt>Nobody pays more than they signed for.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SignedLimits&amp;decl=charge_le_signed_max">charge_le_signed_max</a></dd></div>
-            </dl>
+            <ul class="plain">
+              <li>Only the owner changes an account’s key. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.KeyOwner&amp;decl=key_changes_only_by_owner">key_changes_only_by_owner</a></li>
+              <li>Nobody pays more than they signed for. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SignedLimits&amp;decl=charge_le_signed_max">charge_le_signed_max</a></li>
+              <li>A queued action runs, whoever has the turn. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ActionList&amp;decl=queued_runs">queued_runs</a></li>
+              <li>A room’s treasury pays only what its members passed. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.GovernanceReachable&amp;decl=treasury_outflow_requires_enactment">treasury_outflow_requires_enactment</a></li>
+            </ul>
           </div>
           <div>
-            <h3>The bridge</h3>
-            <dl>
-              <div><dt>No asset has more withdrawn than was deposited.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Bridge.RuntimeAccounting&amp;decl=chain_solvent">chain_solvent</a></dd></div>
-              <div><dt>No deposit is credited twice.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ReplayProtection&amp;decl=deposit_never_reapplied">deposit_never_reapplied</a></dd></div>
-              <div><dt>Each withdrawal is paid once at most, to its owner or its buyer.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.WithdrawalSale&amp;decl=withdrawal_paid_once">withdrawal_paid_once</a></dd></div>
-              <div><dt>If the chain closes, the bridge holds enough for everyone.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ExitCover&amp;decl=exit_covered">exit_covered</a></dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Disputes and ordering</h3>
-            <dl>
-              <div><dt>Every settled root is true, if one honest party watches.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs&amp;decl=settled_root_true">settled_root_true</a></dd></div>
-              <div><dt>An honest claimant cannot lose its bond.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs&amp;decl=honest_bond_safe">honest_bond_safe</a></dd></div>
-              <div><dt>A queued action gets its place, whoever has the turn.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ActionList&amp;decl=queued_runs">queued_runs</a></dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Swaps and rooms</h3>
-            <dl>
-              <div><dt>Every order of a swap round gets the same price.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SwapReachable&amp;decl=round_price_uniform">round_price_uniform</a></dd></div>
-              <div><dt>No settled order gets less than its minimum.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.SwapReachable&amp;decl=order_gets_its_minimum">order_gets_its_minimum</a></dd></div>
-              <div><dt>A room’s treasury pays out only what its members passed.</dt><dd><a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.GovernanceReachable&amp;decl=treasury_outflow_requires_enactment">treasury_outflow_requires_enactment</a></dd></div>
-            </dl>
+            <h3>The money on Ethereum</h3>
+            <ul class="plain">
+              <li>No asset has more withdrawn than was deposited. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Bridge.RuntimeAccounting&amp;decl=chain_solvent">chain_solvent</a></li>
+              <li>Each withdrawal is paid once at most, to its owner or its buyer. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.WithdrawalSale&amp;decl=withdrawal_paid_once">withdrawal_paid_once</a></li>
+              <li>Every settled root is true, if one honest party watches. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs&amp;decl=settled_root_true">settled_root_true</a></li>
+              <li>If the chain closes, the bridge holds enough for everyone. <a class="thm" href="map.html?codebase=lean&amp;module=LegalKernel.Runtime.ExitCover&amp;decl=exit_covered">exit_covered</a></li>
+            </ul>
           </div>
         </div>
-        <p class="fine">Several of these need conditions on the policy a deployment starts with, and the standard policy is proved to meet them. The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/planning/statements/headlines.md">exact statements</a> list every hypothesis.</p>
-      </div>
-    </section>
-
-    <section id="ledger" class="band">
-      <div class="wrap">
-        <h2>What the ledger does</h2>
-        <div class="four">
-          <div><h3>Payments</h3><p>Transfers, deposits and withdrawals in ETH, the BOLD stablecoin and the ERC-20 tokens a deployment names. Wallets sign readable EIP-712 forms.</p></div>
-          <div><h3>Account limits</h3><p>An account can publish rules for its own key: a cap per action, a list of allowed recipients, or kinds of action it refuses.</p></div>
-          <div><h3>Swap rounds</h3><p>ETH and BOLD trade in 12-minute rounds with one price for all, so the sequence of orders inside a round does not matter.</p></div>
-          <div><h3>Governed rooms</h3><p>Groups vote on their rules, their officers and payouts from a shared treasury. The treasury has no key that anyone could hold.</p></div>
-        </div>
-        <p class="fine">The design carries about 9 actions per second. The limit is the data posted to Ethereum; the kernel itself ran 1,500 to 2,200 per second <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/throughput.md">when measured</a>.</p>
+        <p class="fine">The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/planning/statements/headlines.md">exact statements</a> list every hypothesis. The main ones: keccak-256 has no collision among the strings a theorem hashes, and the policy a deployment starts with meets conditions that the standard policy is proved to meet.</p>
       </div>
     </section>
 
@@ -176,7 +210,7 @@
       <div class="wrap">
         <h2>One specification, three languages</h2>
         <dl class="figures">
-          <div><dt>theorems in Lean, no custom axioms</dt><dd><data data-fact="theorems" value="2790">2,790</data></dd></div>
+          <div><dt>theorems in Lean, no custom axioms</dt><dd><data data-fact="theorems" value="3342">3,342</data></dd></div>
           <div><dt>lines in the trusted kernel’s two files</dt><dd><data data-fact="kernelLines" value="691">691</data></dd></div>
           <div><dt>contracts on Ethereum, none with an owner</dt><dd><data data-fact="contracts" value="9">9</data></dd></div>
           <div><dt>Rust crates around the ledger</dt><dd><data data-fact="crates" value="15">15</data></dd></div>
@@ -184,40 +218,18 @@
         <div class="stacks">
           <article>
             <h3><a href="map.html?codebase=lean">Lean 4</a></h3>
-            <p class="role">Specifies, proves and runs</p>
-            <p>The ledger that runs is the program that the theorems are about, compiled from the same source. Laws can be written in Lex, a small language embedded in Lean.</p>
-            <ul>
-              <li><a href="map.html?codebase=lean&amp;module=LegalKernel.Kernel">The trusted kernel</a></li>
-              <li><a href="map.html?codebase=lean&amp;module=LegalKernel.Authority.Action">The ledger’s actions</a></li>
-              <li><a href="map.html?codebase=lean&amp;module=LegalKernel.FaultProof.ClaimChainProofs">Proofs about settlement</a></li>
-            </ul>
+            <p>Specifies the ledger, proves it and runs it. The program that runs is compiled from the source that the theorems are about.</p>
           </article>
           <article>
             <h3><a href="map.html?codebase=solidity">Solidity</a></h3>
-            <p class="role">Holds the money and decides disputes</p>
-            <p>Immutable contracts take deposits, record each turn’s actions, keep the claims and run disputed steps again. No address has special powers over them.</p>
-            <ul>
-              <li><a href="map.html?codebase=solidity&amp;module=KnomosisBridge">The bridge</a></li>
-              <li><a href="map.html?codebase=solidity&amp;module=KnomosisInbox">The inbox</a></li>
-              <li><a href="map.html?codebase=solidity&amp;module=KnomosisRefuter">The refuter</a></li>
-            </ul>
+            <p>Holds the money and decides disputes. The two contracts that decide a disputed step are proved equal to the Lean specification from their compiled bytes: <a class="thm" href="map.html?codebase=lean&amp;module=verification.Knomosis.Contract&amp;decl=contract_correct">contract_correct</a>.</p>
           </article>
           <article>
             <h3><a href="map.html?codebase=rust">Rust</a></h3>
-            <p class="role">Connects the ledger to the world</p>
-            <p>A network host, a follower of Ethereum that can also sequence, relay, claim and refute, an indexer, and an HTTP gateway for apps.</p>
-            <ul>
-              <li><a href="map.html?codebase=rust&amp;module=knomosis-host::kernel">The host</a></li>
-              <li><a href="map.html?codebase=rust&amp;module=knomosis-l1::watcher">The watcher</a></li>
-              <li><a href="map.html?codebase=rust&amp;module=knomosis-gateway::http::handler">The gateway</a></li>
-            </ul>
+            <p>Connects the ledger to the world: nodes, sequencers, watchers and an HTTP gateway for apps.</p>
           </article>
         </div>
-        <div class="note">
-          <h3>How the mirrors are held to the specification</h3>
-          <p>The two contracts that decide a disputed step are proved equal to the Lean specification from their compiled bytes, so neither the Solidity source nor its compiler is trusted there. <data data-fact="byteTheorems" value="1145">1,145</data> of the theorems serve that proof, <a class="thm" href="map.html?codebase=lean&amp;module=verification.Knomosis.Contract&amp;decl=contract_correct">contract_correct</a>.</p>
-          <p>The other contracts and the Rust programs are written by hand and checked against cases that Lean generates.</p>
-        </div>
+        <p class="fine">The other contracts and the Rust programs are written by hand and tested against cases that Lean generates. By design, the ledger carries about 9 actions per second; <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/throughput.md">the limit is the data posted to Ethereum</a>.</p>
       </div>
     </section>
 
@@ -228,23 +240,23 @@
           <div>
             <h3>By design</h3>
             <ul class="plain">
-              <li><strong>One honest watcher.</strong> Somebody has to refute a false claim within seven days.</li>
-              <li><strong>Ethereum.</strong> It has to finalise blocks and include transactions that pay enough.</li>
-              <li><strong>One archive of the data.</strong> Ethereum drops blobs after about 18 days, and a new node needs the older ones. Their hashes on Ethereum show whether a copy is right.</li>
-              <li><strong>Cryptography.</strong> ECDSA on secp256k1, keccak-256, and the KZG commitments of Ethereum’s blobs.</li>
-              <li><strong>A room’s registrar.</strong> It alone says who the members are.</li>
+              <li><strong>One honest watcher</strong> refutes a false claim within seven days.</li>
+              <li><strong>Ethereum</strong> finalises blocks and includes transactions that pay enough.</li>
+              <li><strong>One archive</strong> keeps the data that Ethereum drops after about 18 days.</li>
+              <li><strong>Cryptography:</strong> ECDSA, keccak-256 and Ethereum’s KZG commitments.</li>
+              <li><strong>Whoever lists people:</strong> a room’s registrar names its members, and a jury pool’s keeper its jurors.</li>
             </ul>
           </div>
           <div>
             <h3>As the code stands</h3>
             <ul class="plain">
-              <li><strong>The contracts not proved yet.</strong> They are tested only, and since they have no owner, nobody could repair a bug in them.</li>
-              <li><strong>The Rust programs.</strong> They are tested, not verified, and will stay so.</li>
-              <li><strong>The Lean compiler</strong> and the small adaptors that link the hash and signature libraries.</li>
+              <li><strong>The contracts not proved yet</strong> are tested only. They have no owner, so nobody could repair a bug.</li>
+              <li><strong>The Rust programs</strong> are tested, not verified.</li>
+              <li><strong>The Lean compiler</strong> and the adaptors for hashes and signatures are trusted.</li>
             </ul>
           </div>
         </div>
-        <p class="fine">The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/TRUST_MODEL.md">trust model</a> keeps the full list and names the work that removes each item that can go.</p>
+        <p class="fine">The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/TRUST_MODEL.md">trust model</a> has the full list, and the work that removes each item that can go.</p>
       </div>
     </section>
 
@@ -254,10 +266,9 @@
         <ol class="road">
           <li class="done"><h3>Built</h3><p>The ledger, the contracts and the node software run end to end on a local Ethereum chain.</p></li>
           <li class="now"><h3>Next: Sepolia</h3><p>The first public testnet. Its deployment is being prepared.</p></li>
-          <li><h3>Then: ready for value</h3><p>Proofs of the remaining dispute and fund-holding contracts, a 30-day soak test, an independent audit and a readiness review.</p></li>
+          <li><h3>Then: ready for value</h3><p>Proofs of the other contracts that hold funds or decide disputes, a 30-day test run, an independent audit and a readiness review. No real money before that.</p></li>
         </ol>
-        <p><strong>No deployment is to hold real money before those proofs are finished.</strong> The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/planning/remediation_plan.md">plan</a> and the <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/audits/register.yaml">register of open audit findings</a> are public.</p>
-        <h3 class="gap">Check the proofs yourself</h3>
+        <p>The <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/planning/remediation_plan.md">plan</a> and the <a href="https://github.com/swva-technologies/Knomosis/blob/main/docs/audits/register.yaml">open audit findings</a> are public. To check the proofs yourself:</p>
         <pre tabindex="0"><code>git clone https://github.com/swva-technologies/Knomosis
 cd Knomosis
 # Lean, the ledger and its proofs

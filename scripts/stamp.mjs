@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /* A file comes after the files it names, because their addresses are part of it. */
-const NAMING = ["assets/css/style.css", "assets/css/map.css", "assets/js/map.js", "index.html", "map.html", "404.html"];
+const NAMING = ["assets/css/style.css", "assets/css/map.css", "assets/js/map.js", "assets/js/demos.js", "index.html", "map.html", "404.html"];
 
 /* The files above as they should be: path -> text. `read` returns a file's bytes. */
 export function stamp(read) {
