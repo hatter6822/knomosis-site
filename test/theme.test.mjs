@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-const css = readFileSync(new URL("../assets/css/style.css", import.meta.url), "utf8");
+const css = ["style", "demos"].map((name) => readFileSync(new URL(`../assets/css/${name}.css`, import.meta.url), "utf8")).join("\n");
 const themes = [{}, {}];
 for (const [, name, a, b] of css.matchAll(/^\s*--([\w-]+): (?:light-dark\((#\w{6}), (#\w{6})\)|#\w{6});/gm)) {
   const single = css.match(new RegExp(`--${name}: (#\\w{6});`));
@@ -23,6 +23,7 @@ function contrast(a, b) {
 
 const pairs = [
   ...["bg", "band", "card"].flatMap((ground) => [...["ink", "muted", "link", "gold"].map((text) => [text, ground, 4.5]), ["gold-line", ground, 3]]),
+  ["good", "card", 4.5], ["bad", "card", 4.5], ["bad", "band", 3],
   ["deep-ink", "deep", 4.5], ["deep-muted", "deep", 4.5], ["gold-line", "deep", 3]
 ];
 

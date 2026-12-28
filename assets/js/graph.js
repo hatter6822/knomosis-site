@@ -7,6 +7,7 @@ export const LANGS = {
     ["LegalKernel.Authority.Action", "Every action the ledger knows"],
     ["LegalKernel.FaultProof.Refutation", "When a claimed root is false"],
     ["LegalKernel.FaultProof.ClaimChainProofs", "Why settled roots are true"],
+    ["LegalKernel.Deals.Book", "A deal and its jury"],
     ["LegalKernel.Bridge.RuntimeAccounting", "Why the bridge stays solvent"],
     ["verification.Knomosis.Contract", "The proof about the deployed bytes"]] },
   solidity: { label: "Solidity", start: [

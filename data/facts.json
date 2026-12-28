@@ -1,10 +1,10 @@
 {
-  "version": "0.14.65",
-  "commit": "03815a015e20eee06d6538d8f46f7dad96b639bd",
-  "date": "2026-12-26",
+  "version": "0.14.68",
+  "commit": "1ce6bad823cccf7096366b79ffdf3311ae72da5c",
+  "date": "2026-12-27",
   "kernelLines": 691,
-  "theorems": 2790,
-  "byteTheorems": 1145,
+  "theorems": 3342,
+  "byteTheorems": 1574,
   "contracts": 9,
   "crates": 15
 }
